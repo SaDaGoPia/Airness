@@ -1,0 +1,42 @@
+.featured-promo{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:32px;
+  padding:200px 24px;
+  margin-top:150px;
+  min-height:120vh;
+  background:#0f0f0f;
+  border-top:1px solid #222;
+  border-bottom:1px solid #222;
+  overflow:hidden;
+}
+
+.featured-promo::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('../../assets/img/promoA.jpg') center/cover no-repeat;
+  filter:blur(14px) brightness(0.6);
+  transform: scale(1.1);
+}
+
+.featured-promo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
+}
+.promo-media{position:relative;z-index:1;width:420px;max-width:40vw;display:flex;align-items:center;justify-content:center}
+.promo-media img{width:100%;height:auto;object-fit:contain;filter:brightness(0) invert(1)}
+.promo-copy{position:relative;z-index:1;max-width:560px;color:#fff}
+.promo-copy h2{font-size:28px;margin:0 0 8px}
+.promo-copy p{font-size:16px;color:#bbb;margin:0 0 16px}
+.promo-actions{display:flex;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:999px;text-decoration:none;border:1px solid #444;transition:all .2s}
+.btn-primary{background:#dc143c;border-color:#dc143c;color:#fff}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-secondary{background:#1a1a1a;color:#fff}
+.btn-secondary:hover{background:#222}
+@media (max-width:768px){.featured-promo{flex-direction:column;padding:24px}.promo-media{width:260px}.promo-copy{text-align:center}}

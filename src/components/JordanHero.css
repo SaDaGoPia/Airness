@@ -1,0 +1,270 @@
+.jordan-hero {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  z-index: 999;
+  transition: height 1.2s cubic-bezier(0.25, 1, 0.3, 1),
+              flex-direction 1.2s cubic-bezier(0.25, 1, 0.3, 1),
+              gap 1.2s cubic-bezier(0.25, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.jordan-logo-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 500px;
+  height: 500px;
+  position: relative;
+  opacity: 1;
+  transform: scale(1);
+  flex-shrink: 0;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.3, 1), 
+              transform 1s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+.hover {
+  z-index: 10;
+  cursor: pointer;
+}
+
+.jordan-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 300px;
+  margin-left: -150px;
+  margin-top: -150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: left 0.5s ease-in-out, margin 0.5s ease-in-out, transform 0.5s ease-in-out;
+  z-index: 5;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1);
+  }
+}
+
+.jordan-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(3119%) hue-rotate(346deg) brightness(91%) contrast(89%) drop-shadow(0 5px 10px rgba(220, 20, 60, 0.15));
+}
+
+/* Hover effects for each grid area - DESERT animation */
+/* Left column (1,4,7): mouse left → logo moves RIGHT */
+.hover-1:hover ~ .jordan-logo {
+  left: calc(50% + 70px);
+  margin-top: -120px;
+}
+
+.hover-2:hover ~ .jordan-logo {
+  margin-top: -120px;
+}
+
+/* Right column (3,6,9): mouse right → logo moves LEFT */
+.hover-3:hover ~ .jordan-logo {
+  left: calc(50% - 70px);
+  margin-top: -120px;
+}
+
+.hover-4:hover ~ .jordan-logo {
+  left: calc(50% + 70px);
+}
+
+/* hover-5 (center) - scale up logo */
+.hover-5:hover ~ .jordan-logo {
+  transform: scale(1.3);
+}
+
+.hover-6:hover ~ .jordan-logo {
+  left: calc(50% - 70px);
+}
+
+.hover-7:hover ~ .jordan-logo {
+  left: calc(50% + 70px);
+  margin-top: -180px;
+}
+
+.hover-8:hover ~ .jordan-logo {
+  margin-top: -180px;
+}
+
+.hover-9:hover ~ .jordan-logo {
+  left: calc(50% - 70px);
+  margin-top: -180px;
+}
+
+.jordan-nav {
+  display: flex;
+  gap: 32px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.jordan-nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.jordan-nav-link:hover {
+  border-bottom-color: white;
+  transform: translateY(-2px);
+}
+
+.jordan-nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 40px;
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: width 0.8s cubic-bezier(0.25, 1, 0.3, 1) 0.4s,
+              opacity 0.8s cubic-bezier(0.25, 1, 0.3, 1) 0.4s,
+              margin 0.8s cubic-bezier(0.25, 1, 0.3, 1) 0.4s;
+}
+
+.jordan-nav-logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(3119%) hue-rotate(346deg) brightness(91%) contrast(89%);
+  transition: filter 0.6s ease;
+}
+
+/* Scrolled State */
+.jordan-hero.scrolled {
+  height: 60px;
+  background: #000;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  padding: 0;
+}
+
+.jordan-hero.scrolled .jordan-logo-container {
+  opacity: 0;
+  transform: scale(0.3);
+  pointer-events: none;
+  position: absolute;
+}
+
+.jordan-hero.scrolled .jordan-nav {
+  opacity: 1;
+  gap: 24px;
+  padding: 0;
+}
+
+.jordan-hero.scrolled .jordan-nav-link {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.jordan-hero.scrolled .jordan-nav-link:hover {
+  border-bottom-color: #fff;
+}
+
+.jordan-hero.scrolled .jordan-nav-logo {
+  width: 40px;
+  opacity: 1;
+  margin: 0 20px;
+}
+
+.jordan-hero.scrolled .jordan-nav-logo img {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(3119%) hue-rotate(346deg) brightness(91%) contrast(89%);
+}
+
+@media (max-width: 768px) {
+  .jordan-hero {
+    gap: 40px;
+  }
+
+  .jordan-logo-container {
+    width: 250px;
+    height: 250px;
+  }
+
+  .jordan-logo {
+    width: 150px;
+    height: 150px;
+    margin-left: -75px;
+    margin-top: -75px;
+  }
+
+  .jordan-nav {
+    gap: 16px;
+  }
+
+  .jordan-nav-link {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+
+  .jordan-hero.scrolled {
+    padding: 0 16px;
+  }
+
+  .jordan-hero.scrolled .jordan-nav {
+    gap: 12px;
+  }
+
+  .jordan-hero.scrolled .jordan-nav-link {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+
+  .jordan-hero.scrolled .jordan-nav-logo {
+    width: 32px;
+    height: 32px;
+    margin: 0 8px;
+  }
+}
+
+/* Typography: make hero titles stand out */
+.jordan-hero h1,
+.jordan-hero h2,
+.jordan-hero h3 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: clamp(2rem, 6vw, 4rem);
+}
+
+.jordan-nav, .jordan-nav-link, .search-input {
+  font-family: var(--font-ui);
+}

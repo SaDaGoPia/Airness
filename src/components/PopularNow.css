@@ -1,6 +1,6 @@
 .popular-now {
   background: #1a1a1a;
-  padding: 60px 40px;
+  padding: 60px 0;
   color: #fff;
 }
 
@@ -9,9 +9,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 40px;
-  max-width: 1400px;
-  margin-left: auto;
-  margin-right: auto;
+  padding: 0 40px;
 }
 
 .popular-now-header h2 {
@@ -54,15 +52,29 @@
   display: flex;
   gap: 16px;
   overflow-x: auto;
-  scroll-behavior: smooth;
-  padding: 0 0 12px 0;
+  /* Breaks out of any centered max-width ancestor so the track spans the
+     full viewport; side padding keeps the first/last card aligned with
+     the header above it instead of touching the screen edge. */
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 40px 12px 40px;
   scroll-snap-type: x mandatory;
-  max-width: 1400px;
-  margin-left: auto;
-  margin-right: auto;
+  cursor: grab;
+  touch-action: pan-y;
   /* Hide scrollbar but keep functionality */
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.popular-now-container.no-snap {
+  scroll-snap-type: none;
+}
+
+.popular-now-container.dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .popular-now-container::-webkit-scrollbar {
@@ -81,6 +93,8 @@
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
+  text-decoration: none;
+  color: inherit;
 }
 
 .sneaker-card:hover {
@@ -107,6 +121,8 @@
   padding: 20px;
   transition: transform 0.3s ease;
   background: #f0f0f0;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .sneaker-image img:not([src]),
@@ -141,24 +157,19 @@
   color: #999;
 }
 
-.sneaker-price {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #fff;
-}
-
-.loading,
-.error {
+.popular-now-status {
   text-align: center;
   padding: 40px;
   font-family: var(--font-ui);
   color: #999;
 }
 
-.error {
-  color: #ff6b6b;
+.sneaker-price {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
 }
 
 @media (max-width: 1200px) {
@@ -170,11 +181,16 @@
 
 @media (max-width: 768px) {
   .popular-now {
-    padding: 40px 20px;
+    padding: 40px 0;
   }
 
   .popular-now-header {
     margin-bottom: 30px;
+    padding: 0 20px;
+  }
+
+  .popular-now-container {
+    padding: 0 20px 12px 20px;
   }
 
   .sneaker-card {

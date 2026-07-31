@@ -1,9 +1,15 @@
-.gallery{padding:32px;background:#0f0f0f;color:#fff}
+/* min-height guarantees enough scroll distance exists for the fixed
+   JordanHero to reach its collapsed (scrolled) state — without it, a page
+   shorter than one viewport can never scroll past the 200px threshold and
+   the full-height hero permanently covers the content beneath it. */
+.gallery{padding:150px 32px 32px;min-height:calc(100vh + 250px);background:#0f0f0f;color:#fff}
 .gallery-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .gallery-header h2{margin:0;font-size:24px}
 .gallery-header p{margin:0;color:#bbb}
 .gallery-header .btn{margin-left:auto;background:#1a1a1a;color:#fff;border:1px solid #444;padding:8px 14px;border-radius:999px;text-decoration:none}
+.gallery-status{color:#999;margin-bottom:16px}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .gallery-item{background:#121212;border:1px solid #222;border-radius:12px;overflow:hidden}
 .gallery-item img{width:100%;height:180px;object-fit:cover;display:block}
 .gallery-item figcaption{padding:10px 12px;color:#ccc;font-size:14px}
+.gallery-item figcaption a{color:inherit;text-decoration:underline}
